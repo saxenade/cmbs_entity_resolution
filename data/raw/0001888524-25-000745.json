@@ -1,0 +1,12 @@
+{
+  "cik": "0002028411",
+  "accession": "0001888524-25-000745",
+  "trust": "Wells Fargo Commercial Mortgage Trust 2024-5C1",
+  "report_date": "2025-01-17",
+  "url": "https://www.sec.gov/Archives/edgar/data/2028411/000188852425000745/exh_102.xml",
+  "xml_file": "data/raw/0001888524-25-000745.xml",
+  "sha256": "c440f4c17220a1c823df4e4a8fcf76d7929d7048bc48683702b733b1bfa4ddaa",
+  "bytes": 250139,
+  "status": "ok",
+  "error": ""
+}

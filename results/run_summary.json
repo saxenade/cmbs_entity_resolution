@@ -1,0 +1,93 @@
+{
+  "label_status": "provisional SILVER labels, not independently human-reviewed",
+  "labels_file": "data/silver_labels.csv",
+  "label_sha256": "8cebf22e931aa61b4a476abc9dbdbe80af35eba3a6891495d19ee2f0bab433bd",
+  "filings": 34,
+  "raw_properties": 3684,
+  "eligible_properties": 3355,
+  "pair_count": 421,
+  "label_counts": {
+    "development_1": 33,
+    "development_0": 99,
+    "test_1": 72,
+    "test_0": 217
+  },
+  "development_pairs": 132,
+  "test_pairs": 289,
+  "test_positive_pairs_retrieved": 72,
+  "test_positive_pairs": 72,
+  "embedding_model_load_seconds": 0.20499786100003803,
+  "embedding_unresolved_pairs": 223,
+  "test_embedded_records": 246,
+  "frozen_hybrid_threshold": 0.81,
+  "model_time_note": "Warm-stage wall time on sampled test pairs only; one-time model load, file I/O, label construction and corpus blocking measured separately. Local inference, not free compute.",
+  "blocking": {
+    "all_unordered_pairs": 5626335,
+    "all_cross_trust_pairs": 5428591,
+    "blocked_cross_trust_pairs": 14271,
+    "reduction_pct": 99.73711410566757,
+    "blocking_seconds": 0.015460621000102037
+  },
+  "llm": {
+    "model_load_seconds": 0.9149021910000101,
+    "llm_inference_seconds": 49.357231747000014,
+    "eligible_uncertain_pairs": 14,
+    "called": 14,
+    "limit": 45,
+    "band": 0.075,
+    "prompt_version": "cm-bs-v1"
+  },
+  "metrics": [
+    {
+      "method": "A - Rules",
+      "tp": 55,
+      "fp": 0,
+      "fn": 17,
+      "tn": 217,
+      "precision": 1.0,
+      "recall": 0.7638888888888888,
+      "f1": 0.8661417322834646,
+      "f0_5": 0.9417808219178082,
+      "wall_time_seconds": 0.002763821000144162,
+      "external_api_cost_usd": 0.0,
+      "llm_calls": 0,
+      "review": 0
+    },
+    {
+      "method": "A+B - Hybrid",
+      "tp": 67,
+      "fp": 0,
+      "fn": 5,
+      "tn": 217,
+      "precision": 1.0,
+      "recall": 0.9305555555555556,
+      "f1": 0.9640287769784173,
+      "f0_5": 0.9852941176470588,
+      "wall_time_seconds": 0.5217433220002476,
+      "external_api_cost_usd": 0.0,
+      "llm_calls": 0,
+      "review": 0
+    },
+    {
+      "method": "A+B+C - Selective LLM",
+      "tp": 69,
+      "fp": 0,
+      "fn": 3,
+      "tn": 217,
+      "precision": 1.0,
+      "recall": 0.9583333333333334,
+      "f1": 0.9787234042553191,
+      "f0_5": 0.9913793103448275,
+      "wall_time_seconds": 49.87897506900026,
+      "external_api_cost_usd": 0.0,
+      "llm_calls": 14,
+      "review": 0
+    }
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_count": 9,
+    "numpy": "2.5.5"
+  }
+}

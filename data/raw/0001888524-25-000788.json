@@ -1,0 +1,12 @@
+{
+  "cik": "0001851817",
+  "accession": "0001888524-25-000788",
+  "trust": "WELLS FARGO COMMERCIAL MORTGAGE TRUST 2021-C59",
+  "report_date": "2025-01-17",
+  "url": "https://www.sec.gov/Archives/edgar/data/1851817/000188852425000788/exh_102.xml",
+  "xml_file": "data/raw/0001888524-25-000788.xml",
+  "sha256": "1947e49f6ff719411133247be787fc009eee9f19ca2d2dd1a95dde0ee15d1b94",
+  "bytes": 590132,
+  "status": "ok",
+  "error": ""
+}

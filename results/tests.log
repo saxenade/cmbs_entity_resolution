@@ -1,0 +1,14 @@
+test_actual_outputs (test_pilot.TestNormalization.test_actual_outputs) ... ok
+test_exact (test_pilot.TestNormalization.test_exact) ... ok
+test_holdout (test_pilot.TestNormalization.test_holdout) ... ok
+test_metrics (test_pilot.TestNormalization.test_metrics) ... ok
+test_missing (test_pilot.TestNormalization.test_missing) ... ok
+test_neighbor (test_pilot.TestNormalization.test_neighbor) ... ok
+test_numeric (test_pilot.TestNormalization.test_numeric) ... ok
+test_street (test_pilot.TestNormalization.test_street) ... ok
+test_zip (test_pilot.TestNormalization.test_zip) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.055s
+
+OK

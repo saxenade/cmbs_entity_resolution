@@ -1,0 +1,12 @@
+{
+  "cik": "0001720474",
+  "accession": "0001888524-25-001448",
+  "trust": "CSAIL 2017-CX10 Commercial Mortgage Trust",
+  "report_date": "2025-01-17",
+  "url": "https://www.sec.gov/Archives/edgar/data/1720474/000188852425001448/exh_102.xml",
+  "xml_file": "data/raw/0001888524-25-001448.xml",
+  "sha256": "ef407b04360a3b2781db3ffbb362764442fa06255a31fefaf31db2124eddd0a8",
+  "bytes": 398018,
+  "status": "ok",
+  "error": ""
+}

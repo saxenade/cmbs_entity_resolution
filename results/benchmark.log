@@ -1,0 +1,94 @@
+Frozen threshold 0.81
+[
+  {
+    "method": "A - Rules",
+    "tp": 55,
+    "fp": 0,
+    "fn": 17,
+    "tn": 217,
+    "precision": 1.0,
+    "recall": 0.7638888888888888,
+    "f1": 0.8661417322834646,
+    "f0_5": 0.9417808219178082,
+    "wall_time_seconds": 0.002763821000144162,
+    "external_api_cost_usd": 0.0,
+    "llm_calls": 0,
+    "review": 0
+  },
+  {
+    "method": "A+B - Hybrid",
+    "tp": 67,
+    "fp": 0,
+    "fn": 5,
+    "tn": 217,
+    "precision": 1.0,
+    "recall": 0.9305555555555556,
+    "f1": 0.9640287769784173,
+    "f0_5": 0.9852941176470588,
+    "wall_time_seconds": 0.5217433220002476,
+    "external_api_cost_usd": 0.0,
+    "llm_calls": 0,
+    "review": 0
+  }
+]
+LLM 1/14 MATCH 4.37s
+LLM 2/14 NONMATCH 2.60s
+LLM 3/14 MATCH 3.45s
+LLM 4/14 MATCH 3.63s
+LLM 5/14 NONMATCH 3.72s
+LLM 6/14 MATCH 3.98s
+LLM 7/14 NONMATCH 3.13s
+LLM 8/14 MATCH 3.32s
+LLM 9/14 MATCH 3.27s
+LLM 10/14 MATCH 3.59s
+LLM 11/14 NONMATCH 2.81s
+LLM 12/14 MATCH 4.47s
+LLM 13/14 MATCH 4.01s
+LLM 14/14 NONMATCH 3.02s
+Final metrics: [
+  {
+    "method": "A - Rules",
+    "tp": 55,
+    "fp": 0,
+    "fn": 17,
+    "tn": 217,
+    "precision": 1.0,
+    "recall": 0.7638888888888888,
+    "f1": 0.8661417322834646,
+    "f0_5": 0.9417808219178082,
+    "wall_time_seconds": 0.002763821000144162,
+    "external_api_cost_usd": 0.0,
+    "llm_calls": 0,
+    "review": 0
+  },
+  {
+    "method": "A+B - Hybrid",
+    "tp": 67,
+    "fp": 0,
+    "fn": 5,
+    "tn": 217,
+    "precision": 1.0,
+    "recall": 0.9305555555555556,
+    "f1": 0.9640287769784173,
+    "f0_5": 0.9852941176470588,
+    "wall_time_seconds": 0.5217433220002476,
+    "external_api_cost_usd": 0.0,
+    "llm_calls": 0,
+    "review": 0
+  },
+  {
+    "method": "A+B+C - Selective LLM",
+    "tp": 69,
+    "fp": 0,
+    "fn": 3,
+    "tn": 217,
+    "precision": 1.0,
+    "recall": 0.9583333333333334,
+    "f1": 0.9787234042553191,
+    "f0_5": 0.9913793103448275,
+    "wall_time_seconds": 49.87897506900026,
+    "external_api_cost_usd": 0.0,
+    "llm_calls": 14,
+    "review": 0
+  }
+]

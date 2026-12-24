@@ -1,0 +1,12 @@
+{
+  "cik": "0001881326",
+  "accession": "0001888524-25-001129",
+  "trust": "BBCMS Mortgage Trust 2021-C11",
+  "report_date": "2025-01-17",
+  "url": "https://www.sec.gov/Archives/edgar/data/1881326/000188852425001129/exh_102.xml",
+  "xml_file": "data/raw/0001888524-25-001129.xml",
+  "sha256": "10321e4e44c71eb9234d9b56c560d964fea0931aaa62a516334b5b537d346756",
+  "bytes": 869392,
+  "status": "ok",
+  "error": ""
+}

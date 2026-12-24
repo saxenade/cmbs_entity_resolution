@@ -1,0 +1,12 @@
+{
+  "cik": "0002012263",
+  "accession": "0001628297-25-000077",
+  "trust": "BMO 2024-C8 Mortgage Trust",
+  "report_date": "2025-01-17",
+  "url": "https://www.sec.gov/Archives/edgar/data/2012263/000162829725000077/ex102.xml",
+  "xml_file": "data/raw/0001628297-25-000077.xml",
+  "sha256": "860d00fbff49111a7c3de4b42a64ef7c0f64b366584a93ce1dbac978ccc0ce6e",
+  "bytes": 265589,
+  "status": "ok",
+  "error": ""
+}

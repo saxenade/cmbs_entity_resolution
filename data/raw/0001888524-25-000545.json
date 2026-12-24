@@ -1,0 +1,12 @@
+{
+  "cik": "0001818254",
+  "accession": "0001888524-25-000545",
+  "trust": "DBJPM 2020-C9 Mortgage Trust",
+  "report_date": "2025-01-17",
+  "url": "https://www.sec.gov/Archives/edgar/data/1818254/000188852425000545/exh_102.xml",
+  "xml_file": "data/raw/0001888524-25-000545.xml",
+  "sha256": "1d1b4e8b2211d58ca1ad42b5a41e67f652ced065b951bd97dbd3905a889acc4b",
+  "bytes": 542666,
+  "status": "ok",
+  "error": ""
+}

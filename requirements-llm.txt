@@ -1,0 +1,2 @@
+# Optional CPU LLM used in the completed pilot
+llama-cpp-python==0.3.38

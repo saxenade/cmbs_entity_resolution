@@ -1,0 +1,12 @@
+{
+  "cik": "0002027304",
+  "accession": "0001888524-25-001358",
+  "trust": "BMO 2024-5C5 Mortgage Trust",
+  "report_date": "2025-01-17",
+  "url": "https://www.sec.gov/Archives/edgar/data/2027304/000188852425001358/exh_102.xml",
+  "xml_file": "data/raw/0001888524-25-001358.xml",
+  "sha256": "e6dac1113ec1211d3fe7461d24d83f597dcb386a54997f6775c4562b6cce3fef",
+  "bytes": 284381,
+  "status": "ok",
+  "error": ""
+}

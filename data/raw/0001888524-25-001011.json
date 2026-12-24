@@ -1,0 +1,12 @@
+{
+  "cik": "0001735646",
+  "accession": "0001888524-25-001011",
+  "trust": "JPMDB Commercial Mortgage Securities Trust 2018-C8",
+  "report_date": "2025-01-17",
+  "url": "https://www.sec.gov/Archives/edgar/data/1735646/000188852425001011/exh_102.xml",
+  "xml_file": "data/raw/0001888524-25-001011.xml",
+  "sha256": "dff81226322528240ef4a1858d65e3e4c7475af33f5f16119b9e350b170d060f",
+  "bytes": 367283,
+  "status": "ok",
+  "error": ""
+}
