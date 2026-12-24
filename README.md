@@ -8,7 +8,8 @@ This project tests three ways to link the same reported commercial real estate p
 - A parser for property records nested within mortgage assets. It preserves each filing, trust, asset number, original property fields and record path.
 - A 421-pair provisional ("silver") evaluation set: 132 development pairs / 289 test pairs. All source records are retained; rows with insufficient basic identity fields are excluded from candidate retrieval.
 - Geographic candidate blocking, conservative address rules, fuzzy scoring, a pinned sentence embedding model, a development-calibrated hybrid threshold and local LLM adjudication.
-- Actual test predictions, per-pair scores, model output/reasons/token counts, errors, run summary and metrics, plus nine automated regression tests.
+- Actual test predictions, per-pair scores, model output/reasons/token counts, errors, run summary and metrics, plus twelve automated tests.
+- An ablation that removes the embeddings, and a check of the LLM's stated reasons against the records. Neither needs a model download.
 - A blind reviewer queue and a script for creating separate reviewed labels without overwriting the pilot labels.
 
 Model binaries are deliberately excluded from the repository because they total about 1.2 GB. Download scripts retrieve pinned Hugging Face revisions and record checksums. No employer or client data is included.
@@ -36,6 +37,8 @@ The data files are already included. To repeat the original experiment without r
 .\.venv\Scripts\python.exe download_model.py
 .\.venv\Scripts\python.exe download_llm.py
 .\.venv\Scripts\python.exe benchmark.py
+.\.venv\Scripts\python.exe ablation_no_embeddings.py
+.\.venv\Scripts\python.exe check_llm_reasons.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
@@ -53,6 +56,17 @@ Use a real contact email in place of the placeholder for SEC fair-access request
 ## Results from the completed pilot
 
 Read `PILOT_RESULTS.md` for the measured outcomes, actual misses, limitations and numerical summary. The model thresholds were calibrated only on the development split before test predictions were calculated. Test label counts, predictions and timing are stored in `results/run_summary.json`. The model manifests store the exact model revisions.
+
+### Follow-up checks
+
+To repeat only the two follow-up checks on the saved results, install `requirements.txt` and run:
+
+```powershell
+.\.venv\Scripts\python.exe ablation_no_embeddings.py
+.\.venv\Scripts\python.exe check_llm_reasons.py
+```
+
+The ablation shows that most of the gain from A to A+B comes from the weighted text score, not from the embeddings alone. See "Follow-up checks" in `PILOT_RESULTS.md`.
 
 ## Review before publication
 
@@ -84,6 +98,8 @@ The LLM response is constrained to structured JSON, but its explanations have no
 | download_model.py | Pin/download MiniLM tokenizer and ONNX model |
 | download_llm.py | Pin/download Qwen2.5-1.5B-Instruct Q4_K_M GGUF |
 | benchmark.py | Methods A/B/C, holdout evaluation, timings, detailed predictions and errors |
+| ablation_no_embeddings.py | A+B scoring with the embedding term removed |
+| check_llm_reasons.py | Compare LLM MATCH reasons with the name and address fields |
 | apply_review.py | Convert independent reviewer labels to separate benchmark |
 | run.ps1 | Windows setup and repeatable run helper |
 | data/filings_manifest.csv | Exact source exhibits, date, byte counts and SHA-256 |
@@ -94,6 +110,9 @@ The LLM response is constrained to structured JSON, but its explanations have no
 | results/test_predictions.csv | Full pair-level decisions, similarity scores and LLM output |
 | results/errors.csv | False positives, false negatives and original SEC source URLs |
 | results/run_summary.json | Dataset, threshold, blocking, latency and evaluation metadata |
+| results/ablation_no_embeddings.csv | Ablation metrics for four address/name weightings |
+| results/ablation_disagreements.csv | Test pairs the ablation and hybrid decide differently |
+| results/llm_reason_check.csv | Field-by-field check of each LLM reason |
 | results/tests.log | Unit-test evidence |
 | PILOT_RESULTS.md | Human-readable report of measured outcomes |
 

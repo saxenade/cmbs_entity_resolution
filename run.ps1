@@ -29,5 +29,11 @@ if ($SkipLlm) {
     & $pythonExe benchmark.py
 }
 if ($LASTEXITCODE -ne 0) { throw "Benchmark failed." }
+if (!$SkipLlm) {
+    & $pythonExe ablation_no_embeddings.py
+    if ($LASTEXITCODE -ne 0) { throw "Ablation failed." }
+    & $pythonExe check_llm_reasons.py
+    if ($LASTEXITCODE -ne 0) { throw "LLM reason check failed." }
+}
 & $pythonExe -m unittest discover -s tests -v
 if ($LASTEXITCODE -ne 0) { throw "Unit tests failed." }

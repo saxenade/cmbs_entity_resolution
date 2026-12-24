@@ -1,0 +1,5 @@
+pair_id,label,no_embeddings,hybrid,string_score,embedding_similarity,left_name,left_address,left_zip,right_name,right_address,right_zip
+0001888524-25-000745:22:0::0001888524-25-001205:11:1,0,1,0,0.8465,0.7133173097800246,132 WEST 36TH STREET,132 WEST 36TH STREET,10018,2 West 46th Street,2 West 46th Street,10036
+0001888524-25-000756:167:0::0001888524-25-001200:39:0,0,1,0,0.7539,0.8644468831572516,29 WEST 27TH STREET,29 WEST 27TH STREET,10001,27 East 7th Street,27 E. 7th Street,10003
+0001888524-25-001312:5:16::0001888524-25-001358:18:16,1,1,0,0.8168,0.6466873803224232,AM Castle - Wichita  KS,3050 S Hydraulic Street,67216,"GNL Industrial Portfolio - (AM Castle - Wichita, KS)",3050 South Hydraulic Avenue,67216
+0001888524-25-001448:13:10::0001888524-25-001462:0:10,1,1,0,0.8529,0.7049160971162747,US Border Patrol,312 Highway 11 East,56649,U.S. General Services Administration,312 Highway 11 East,56649

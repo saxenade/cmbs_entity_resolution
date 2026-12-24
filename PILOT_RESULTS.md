@@ -30,7 +30,25 @@ Run on Linux/x86-64, Python 3.12.16, 9 available CPU cores (models configured fo
 
 The embedding step encoded 246 distinct observations across 223 unresolved test pairs. It recovered 12 additional provisional true matches at no observed additional false positives. The LLM saw 14 of 289 test pairs (4.84%), including 10 provisional positive and 4 provisional negative pairs, with 3,483 input tokens and 545 output tokens in total. It generated 9 MATCH and 5 NONMATCH decisions (no abstentions). It recovered three additional provisional matches and reversed one previously accepted provisional match, for a net gain of two. Recall increased by 2.78 percentage points over A+B. LLM generation alone took 49.36 s, or about 3.53 s per adjudication.
 
-**Interpretation:** On this pilot, rules plus semantic embeddings provide most of the additional recall. Selective LLM adjudication improves recall incrementally, but costs approximately 49 additional seconds for 14 calls on this CPU. The LLM is useful for ambiguous aliases and secondary addresses, but is not a replacement for careful verification. A 100% observed precision on an intentionally constructed, finite silver sample must not be interpreted as zero operational false-merge risk or guaranteed production precision.
+## Follow-up checks
+
+Both checks reuse the saved pairs and predictions. No model was rerun.
+
+**Ablation without embeddings.** The same unresolved pairs were scored on address and name similarity only, with the cutoff chosen on the development pairs by the same F0.5 rule.
+
+| Method | Cutoff | TP | FP | FN | Precision | Recall |
+|---|---:|---:|---:|---:|---:|---:|
+| A — Rules | — | 55 | 0 | 17 | 100.00% | 76.39% |
+| Text score, hybrid weights without embeddings (0.55 / 0.15) | 0.75 | 69 | 2 | 3 | 97.18% | 95.83% |
+| A+B — Rules + MiniLM | 0.81 | 67 | 0 | 5 | 100.00% | 93.06% |
+
+Other address/name weights gave: 0.70 / 0.30, 69 TP and 1 FP; 0.50 / 0.50, 65 TP and 1 FP; address only, 61 TP and 0 FP.
+
+Most of the gain over rules therefore comes from combining address and name similarity in a tuned score. The embedding term rejected both false matches, which were pairs of numbered Manhattan streets (132 West 36th / 2 West 46th; 29 West 27th / 27 East 7th). It also rejected two provisional matches that the text score accepted (AM Castle; US Border Patrol / GSA). The methods differ on only four of 289 pairs, too few to say which is better in general.
+
+**LLM reasons.** All nine MATCH reasons say the two records have the same name and address. After the pipeline's own normalization, every one of those claims is contradicted by at least one field: names differ in four pairs and addresses in six, with one pair differing in both. Some differences are only formatting. The decisions agree with the provisional labels, but the reasons should not be used as evidence.
+
+**Interpretation:** On this pilot, a tuned address-and-name score provides most of the additional recall over rules. Embeddings trade a little recall for fewer false matches in this sample. Selective LLM adjudication improves recall incrementally, but costs approximately 49 additional seconds for 14 calls on this CPU. The LLM is useful for ambiguous aliases and secondary addresses, but is not a replacement for careful verification. A 100% observed precision on an intentionally constructed, finite silver sample must not be interpreted as zero operational false-merge risk or guaranteed production precision.
 
 ## Six measured error or decision-change examples
 
@@ -60,4 +78,4 @@ Before a strong claim of accuracy is submitted, obtain independent labels (prefe
 
 ## Reproducibility evidence
 
-See `data/filings_manifest.csv`, `data/model/model_manifest.json`, `data/model/llm_manifest.json`, `results/development_thresholds.csv`, `results/test_predictions.csv`, `results/errors.csv`, `results/metrics.csv`, `results/run_summary.json`, `results/benchmark.log` and `results/tests.log`. Nine automated tests passed, including a recomputation of the stored metrics from pair-level decisions.
+See `data/filings_manifest.csv`, `data/model/model_manifest.json`, `data/model/llm_manifest.json`, `results/development_thresholds.csv`, `results/test_predictions.csv`, `results/errors.csv`, `results/metrics.csv`, `results/ablation_no_embeddings.csv`, `results/ablation_disagreements.csv`, `results/llm_reason_check.csv`, `results/run_summary.json`, `results/benchmark.log` and `results/tests.log`. Twelve automated tests passed, including recomputation of the stored metrics and of the ablation from pair-level decisions. The follow-up checks and the latest test log were run on 24 December 2026 with Python 3.13, NumPy 2.5.5 and RapidFuzz 4.0.1; the original benchmark run used Python 3.12.16.
